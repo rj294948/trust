@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jan Seva Sanstha — Blood Donation & Political Party</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    :root {
+      --gold: #d4af37;
+      --gold-light: #f3d27a;
+      --dark: #0a0d13;
+      --dark-2: #121722;
+      --blood: #c0392b;
+      --blood-light: #e74c3c;
+      --blue: #1a5276;
+      --blue-light: #2980b9;
+      --text: #e9e2d3;
+      --text-muted: #a8996f;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ================= NAVBAR ================= */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(10, 13, 19, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo {
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #f7e7a1, #d4af37 50%, #8f6b0e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--dark);
+      font-family: 'Tiro Devanagari Hindi', serif;
+    }
+
+    .nav-brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+    .nav-brand-text .en {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: 0.5px;
+    }
+    .nav-brand-text .hi {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 12px;
+      padding: 4px;
+      border: 1px solid rgba(212,175,55,0.15);
+    }
+
+    .nav-tab {
+      padding: 9px 22px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .nav-tab:hover { color: var(--text); }
+    .nav-tab.active-blood {
+      background: linear-gradient(135deg, var(--blood), var(--blood-light));
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(192,57,43,0.4);
+    }
+    .nav-tab.active-political {
+      background: linear-gradient(135deg, #d4af37, #b8860b);
+      color: var(--dark);
+      box-shadow: 0 4px 14px rgba(212,175,55,0.4);
+    }
+
+    .nav-phone {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+    .nav-phone .ico {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: rgba(212,175,55,0.12);
+      border: 1px solid rgba(212,175,55,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    /* ================= PAGE SECTIONS ================= */
+    .page {
+      display: none;
+      padding-top: 70px;
+      animation: fadeIn 0.5s ease;
+    }
+    .page.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      padding: 80px 40px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-blood {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(192,57,43,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 10% 80%, rgba(231,76,60,0.08) 0%, transparent 50%),
+        linear-gradient(180deg, #121722 0%, #0a0d13 100%);
+    }
+
+    .hero-political {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(212,175,55,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 10% 80%, rgba(41,128,185,0.10) 0%, transparent 50%),
+        linear-gradient(180deg, #121722 0%, #0a0d13 100%);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge.blood {
+      background: rgba(192,57,43,0.12);
+      border: 1px solid rgba(192,57,43,0.4);
+      color: var(--blood-light);
+    }
+
+    .hero-badge.political {
+      background: rgba(212,175,55,0.12);
+      border: 1px solid rgba(212,175,55,0.4);
+      color: var(--gold-light);
+    }
+
+    .hero h1 {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      font-size: 52px;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      background: linear-gradient(180deg, #fff8dc 0%, #f3d27a 45%, #b8860b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.6));
+    }
+
+    .hero h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 30px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 40px;
+      border: none;
+      font-family: 'Manrope', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-blood {
+      background: linear-gradient(135deg, var(--blood), var(--blood-light));
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(192,57,43,0.35);
+    }
+    .btn-blood:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(192,57,43,0.45);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f7e7a1, #d4af37 50%, #a07d1c);
+      color: var(--dark);
+      box-shadow: 0 8px 24px rgba(212,175,55,0.35);
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(212,175,55,0.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid rgba(212,175,55,0.5);
+      color: var(--gold-light);
+    }
+    .btn-outline:hover {
+      background: rgba(212,175,55,0.08);
+      border-color: var(--gold);
+    }
+
+    /* ================= STATS ================= */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      padding: 40px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .stat {
+      text-align: center;
+      min-width: 120px;
+    }
+
+    .stat .num {
+      font-size: 36px;
+      font-weight: 800;
+      background: linear-gradient(180deg, #fff8dc, #d4af37);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .stat .label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* ================= SECTION TITLES ================= */
+    .section {
+      padding: 60px 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title .sub {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .section-title.blood .sub { color: var(--blood-light); }
+    .section-title.political .sub { color: var(--gold-light); }
+
+    .section-title h3 {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      font-size: 32px;
+      background: linear-gradient(180deg, #fff8dc, #d4af37);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ================= CARDS GRID ================= */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(212,175,55,0.15);
+      border-radius: 16px;
+      padding: 28px 24px;
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212,175,55,0.4);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .card .icon {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+
+    .card.blood .icon {
+      background: rgba(192,57,43,0.12);
+      border: 1px solid rgba(192,57,43,0.3);
+    }
+
+    .card.political .icon {
+      background: rgba(212,175,55,0.12);
+      border: 1px solid rgba(212,175,55,0.3);
+    }
+
+    .card h4 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .card .link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-light);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* ================= FORM ================= */
+    .form-container {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(212,175,55,0.15);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(212,175,55,0.2);
+      background: rgba(10,13,19,0.6);
+      color: var(--text);
+      font-family: 'Manrope', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212,175,55,0.1);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 80px; }
+
+    .form-group select option { background: var(--dark-2); }
+
+    /* ================= FOOTER ================= */
+    footer {
+      margin-top: 60px;
+      padding: 50px 40px 30px;
+      border-top: 1px solid rgba(212,175,55,0.15);
+      background: rgba(0,0,0,0.3);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      max-width: 1100px;
+      margin: 0 auto 30px;
+    }
+
+    .footer-col h5 {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .footer-col p,
+    .footer-col a {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.9;
+      text-decoration: none;
+      display: block;
+    }
+
+    .footer-col a:hover { color: var(--gold-light); }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 24px;
+      border-top: 1px solid rgba(212,175,55,0.1);
+      font-size: 12px;
+      color: var(--text-muted);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 768px) {
+      nav {
+        padding: 0 16px;
+        flex-wrap: wrap;
+        height: auto;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        gap: 8px;
+      }
+      .nav-tabs { order: 3; width: 100%; justify-content: center; }
+      .nav-phone .num { display: none; }
+      .hero { padding: 50px 20px 40px; }
+      .hero h1 { font-size: 34px; }
+      .hero h2 { font-size: 18px; }
+      .section { padding: 40px 20px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-container { padding: 24px; }
+      .stats { gap: 24px; padding: 30px 20px; }
+      .stat .num { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <nav>
+    <a href="#" class="nav-brand">
+      <div class="nav-logo">जन</div>
+      <div class="nav-brand-text">
+        <span class="en">Jan Seva Sanstha</span>
+        <span class="hi">जन सेवा संस्था</span>
+      </div>
+    </a>
+
+    <div class="nav-tabs">
+      <button class="nav-tab active-blood" id="tab-blood" onclick="switchPage('blood')">🩸 Blood Donation</button>
+      <button class="nav-tab" id="tab-political" onclick="switchPage('political')">🏛️ Political Party</button>
+    </div>
+
+    <a href="tel:9414576067" class="nav-phone">
+      <span class="ico">📞</span>
+      <span class="num">9414576067</span>
+    </a>
+  </nav>
+
+  <!-- ================= BLOOD DONATION PAGE ================= -->
+  <div class="page active" id="page-blood">
+    <div class="hero hero-blood">
+      <div class="hero-badge blood">🩸 Blood Donation Wing</div>
+      <h1>रक्तदान महादान</h1>
+      <h2>Blood Donation — Give Life, Be a Hero</h2>
+      <p>Jan Seva Sanstha ka blood donation wing har saal hazaaron zindagiyan bachata hai. Aap bhi is noble cause ka hissa baniye — ek boond khoon, ek nayi zindagi.</p>
+      <div class="hero-buttons">
+        <button class="btn btn-blood" onclick="scrollTo('donor-form')">🩸 Register as Donor</button>
+        <button class="btn btn-outline" onclick="scrollTo('need-blood')">🔍 Need Blood?</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">2,500+</div><div class="label">Blood Donors</div></div>
+      <div class="stat"><div class="num">450+</div><div class="label">Camps Organized</div></div>
+      <div class="stat"><div class="num">12,000+</div><div class="label">Units Collected</div></div>
+      <div class="stat"><div class="num">25+</div><div class="label">Partner Hospitals</div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title blood">
+        <div class="sub">Our Services</div>
+        <h3>Blood Donation Services</h3>
+      </div>
+      <div class="grid">
+        <div class="card blood">
+          <div class="icon">🩸</div>
+          <h4>Blood Donor Registration</h4>
+          <p>Apna naam register karein aur emergency mein blood donate karein. Free health checkup included.</p>
+          <span class="link" onclick="scrollTo('donor-form')">Register Now →</span>
+        </div>
+        <div class="card blood">
+          <div class="icon">🔍</div>
+          <h4>Blood Search</h4>
+          <p>Kisi bhi blood group ki zaroorat? Hamare database se nearest donor dhundhein.</p>
+          <span class="link" onclick="scrollTo('need-blood')">Search Blood →</span>
+        </div>
+        <div class="card blood">
+          <div class="icon">🏥</div>
+          <h4>Blood Camps</h4>
+          <p>Regular blood donation camps organize karte hain schools, colleges aur societies mein.</p>
+          <span class="link" onclick="scrollTo('donor-form')">Request a Camp →</span>
+        </div>
+        <div class="card blood">
+          <div class="icon">🚑</div>
+          <h4>Emergency Blood</h4>
+          <p>24/7 emergency blood support. Critical cases mein turant blood arrange karte hain.</p>
+          <span class="link" onclick="scrollTo('need-blood')">Emergency →</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Donor Form -->
+    <div class="section" id="donor-form">
+      <div class="section-title blood">
+        <div class="sub">Join Us</div>
+        <h3>Become a Blood Donor</h3>
+      </div>
+      <div class="form-container">
+        <form onsubmit="return handleSubmit(event, 'Blood Donor Registration')">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" placeholder="Apna naam likhein" required />
+            </div>
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" placeholder="10 digit mobile number" required />
+            </div>
+            <div class="form-group">
+              <label>Blood Group *</label>
+              <select required>
+                <option value="">Select Blood Group</option>
+                <option>A+</option><option>A-</option>
+                <option>B+</option><option>B-</option>
+                <option>O+</option><option>O-</option>
+                <option>AB+</option><option>AB-</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Age</label>
+              <input type="number" placeholder="18–65" min="18" max="65" />
+            </div>
+            <div class="form-group full">
+              <label>Address</label>
+              <input type="text" placeholder="City / Area" />
+            </div>
+            <div class="form-group full">
+              <label>Any Medical Condition?</label>
+              <textarea placeholder="Agar koi health issue hai to likhein (optional)"></textarea>
+            </div>
+          </div>
+          <div style="text-align:center; margin-top:24px;">
+            <button type="submit" class="btn btn-blood">🩸 Register as Donor</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Need Blood Form -->
+    <div class="section" id="need-blood">
+      <div class="section-title blood">
+        <div class="sub">Emergency</div>
+        <h3>Need Blood?</h3>
+      </div>
+      <div class="form-container">
+        <form onsubmit="return handleSubmit(event, 'Blood Request')">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Patient Name *</label>
+              <input type="text" placeholder="Patient ka naam" required />
+            </div>
+            <div class="form-group">
+              <label>Contact Number *</label>
+              <input type="tel" placeholder="10 digit mobile" required />
+            </div>
+            <div class="form-group">
+              <label>Blood Group Required *</label>
+              <select required>
+                <option value="">Select Blood Group</option>
+                <option>A+</option><option>A-</option>
+                <option>B+</option><option>B-</option>
+                <option>O+</option><option>O-</option>
+                <option>AB+</option><option>AB-</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Units Required *</label>
+              <input type="number" min="1" max="10" placeholder="Kitne units?" required />
+            </div>
+            <div class="form-group full">
+              <label>Hospital Name &amp; Location *</label>
+              <input type="text" placeholder="Hospital ka naam aur address" required />
+            </div>
+            <div class="form-group full">
+              <label>Urgency Level</label>
+              <select>
+                <option>Normal (Within 24 hours)</option>
+                <option>Urgent (Within 6 hours)</option>
+                <option>Critical (Immediate)</option>
+              </select>
+            </div>
+          </div>
+          <div style="text-align:center; margin-top:24px;">
+            <button type="submit" class="btn btn-blood">🚑 Submit Blood Request</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= POLITICAL PARTY PAGE ================= -->
+  <div class="page" id="page-political">
+    <div class="hero hero-political">
+      <div class="hero-badge political">🏛️ Political Wing</div>
+      <h1>जनता की आवाज़</h1>
+      <h2>Jan Shakti Party — For the People, By the People</h2>
+      <p>Hum ek aise samaj ka nirmaan karna chahte hain jahan har nagrik ko samman, suraksha aur samriddhi mile. Jan Seva Sanstha ka political wing aapke haq ke liye ladta hai.</p>
+      <div class="hero-buttons">
+        <button class="btn btn-gold" onclick="scrollTo('member-form')">🏛️ Join Party</button>
+        <button class="btn btn-outline" onclick="scrollTo('volunteer-form')">🤝 Volunteer</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">15,000+</div><div class="label">Party Members</div></div>
+      <div class="stat"><div class="num">200+</div><div class="label">Villages Covered</div></div>
+      <div class="stat"><div class="num">50+</div><div class="label">Active Leaders</div></div>
+      <div class="stat"><div class="num">5</div><div class="label">Years of Service</div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title political">
+        <div class="sub">Our Ideology</div>
+        <h3>Party Ka Vision &amp; Mission</h3>
+      </div>
+      <div class="grid">
+        <div class="card political">
+          <div class="icon">🌾</div>
+          <h4>Kisan Samman</h4>
+          <p>Kisano ke liye fair price, debt relief, aur modern farming support. Kisan hi desh ki reet hain.</p>
+        </div>
+        <div class="card political">
+          <div class="icon">🎓</div>
+          <h4>Education for All</h4>
+          <p>Har bache ko free, quality education. Government schools ka upgrade aur scholarship programs.</p>
+        </div>
+        <div class="card political">
+          <div class="icon">🏥</div>
+          <h4>Healthcare Access</h4>
+          <p>Har gaon mein health center, free medicines, aur affordable treatment for all.</p>
+        </div>
+        <div class="card political">
+          <div class="icon">💼</div>
+          <h4>Youth Employment</h4>
+          <p>Skill development, startup support, aur local job creation for the youth.</p>
+        </div>
+        <div class="card political">
+          <div class="icon">👩</div>
+          <h4>Women Empowerment</h4>
+          <p>Women safety, equal pay, aur self-help group support through government schemes.</p>
+        </div>
+        <div class="card political">
+          <div class="icon">🏗️</div>
+          <h4>Infrastructure</h4>
+          <p>Better roads, clean water, electricity, aur internet connectivity in rural areas.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Member Form -->
+    <div class="section" id="member-form">
+      <div class="section-title political">
+        <div class="sub">Join Us</div>
+        <h3>Become a Party Member</h3>
+      </div>
+      <div class="form-container">
+        <form onsubmit="return handleSubmit(event, 'Party Membership')">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" placeholder="Apna naam likhein" required />
+            </div>
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" placeholder="10 digit mobile number" required />
+            </div>
+            <div class="form-group">
+              <label>Age *</label>
+              <input type="number" placeholder="18+" min="18" max="100" required />
+            </div>
+            <div class="form-group">
+              <label>Village / City *</label>
+              <input type="text" placeholder="Apna area" required />
+            </div>
+            <div class="form-group">
+              <label>Assembly Constituency</label>
+              <input type="text" placeholder="Aapki constituency" />
+            </div>
+            <div class="form-group">
+              <label>Role You Want</label>
+              <select>
+                <option>Primary Member</option>
+                <option>Active Volunteer</option>
+                <option>Booth Level Worker</option>
+                <option>Youth Leader</option>
+                <option>Women Cell Member</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Why do you want to join? (Optional)</label>
+              <textarea placeholder="Aap kyun party join karna chahte hain?"></textarea>
+            </div>
+          </div>
+          <div style="text-align:center; margin-top:24px;">
+            <button type="submit" class="btn btn-gold">🏛️ Join Party</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Volunteer Form -->
+    <div class="section" id="volunteer-form">
+      <div class="section-title political">
+        <div class="sub">Get Involved</div>
+        <h3>Become a Volunteer</h3>
+      </div>
+      <div class="form-container">
+        <form onsubmit="return handleSubmit(event, 'Volunteer Registration')">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" placeholder="Apna naam" required />
+            </div>
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" placeholder="10 digit mobile" required />
+            </div>
+            <div class="form-group">
+              <label>Area of Interest *</label>
+              <select required>
+                <option value="">Select Area</option>
+                <option>Social Media Campaigning</option>
+                <option>Door-to-Door Campaigning</option>
+                <option>Event Management</option>
+                <option>Fund Raising</option>
+                <option>Booth Management</option>
+                <option>Voter Awareness</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Availability</label>
+              <select>
+                <option>Weekends Only</option>
+                <option>Full Time</option>
+                <option>Part Time</option>
+                <option>On Call</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Address / Area *</label>
+              <input type="text" placeholder="Aapka pura address" required />
+            </div>
+          </div>
+          <div style="text-align:center; margin-top:24px;">
+            <button type="submit" class="btn btn-gold">🤝 Register as Volunteer</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h5>Jan Seva Sanstha</h5>
+        <p>Ek hi platform par blood donation aur political party — jan seva ke liye samarpit.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Blood Wing</h5>
+        <a onclick="switchPage('blood'); scrollTo('donor-form')">Register as Donor</a>
+        <a onclick="switchPage('blood'); scrollTo('need-blood')">Need Blood</a>
+        <a onclick="switchPage('blood')">Blood Camps</a>
+        <a onclick="switchPage('blood')">Emergency Support</a>
+      </div>
+      <div class="footer-col">
+        <h5>Political Wing</h5>
+        <a onclick="switchPage('political'); scrollTo('member-form')">Join Party</a>
+        <a onclick="switchPage('political'); scrollTo('volunteer-form')">Volunteer</a>
+        <a onclick="switchPage('political')">Our Vision</a>
+        <a onclick="switchPage('political')">Leadership</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a href="tel:9414576067">📞 9414576067</a>
+        <a href="tel:9001720020">📞 9001720020</a>
+        <a href="mailto:info@janseva.org">✉️ info@janseva.org</a>
+        <p>📍 Bijoliya, Bhilwara, Rajasthan – 311602</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 Jan Seva Sanstha. All Rights Reserved. | Made with ❤️ for the People
+    </div>
+  </footer>
+
+  <script>
+    // ================= PAGE SWITCHING =================
+    function switchPage(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+
+      document.querySelectorAll('.nav-tab').forEach(t => {
+        t.classList.remove('active-blood', 'active-political');
+      });
+
+      if (page === 'blood') {
+        document.getElementById('tab-blood').classList.add('active-blood');
+      } else {
+        document.getElementById('tab-political').classList.add('active-political');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ================= SMOOTH SCROLL =================
+    function scrollTo(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // ================= FORM SUBMIT =================
+    function handleSubmit(event, formName) {
+      event.preventDefault();
+      alert('✅ ' + formName + ' submitted successfully!\n\nHum aapse jald hi contact karenge.\n\nDhanyavaad! 🙏');
+      event.target.reset();
+      return false;
+    }
+  </script>
+
+</body>
+</html>
