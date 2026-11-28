@@ -3,27 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jan Seva Sanstha — Blood Donation & Political Party</title>
+  <title>Jan Seva Sanstha — Blood Donation & Indian National Congress Wing</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 
   <style>
-    * { margin:0; padding:0; box-sizing:border-box; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
       --gold: #d4af37;
       --gold-light: #f3d27a;
       --dark: #0a0d13;
       --dark-2: #121722;
+      --dark-3: #182030;
       --blood: #c0392b;
       --blood-light: #e74c3c;
-      --blue: #1a5276;
-      --blue-light: #2980b9;
+      --saffron: #ff671f;
+      --white-flag: #ffffff;
+      --green-flag: #046a38;
+      --inc-blue: #0099cc;
+      --inc-blue-light: #38bdf8;
       --text: #e9e2d3;
       --text-muted: #a8996f;
+      --border: rgba(212, 175, 55, 0.18);
     }
+
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Manrope', sans-serif;
@@ -33,19 +40,28 @@
       overflow-x: hidden;
     }
 
+    .tiranga-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      z-index: 1100;
+      background: linear-gradient(90deg, var(--saffron) 0% 33.33%, var(--white-flag) 33.33% 66.66%, var(--green-flag) 66.66% 100%);
+    }
+
     /* ================= NAVBAR ================= */
     nav {
       position: fixed;
-      top: 0; left: 0; right: 0;
+      top: 4px; left: 0; right: 0;
       z-index: 1000;
-      background: rgba(10, 13, 19, 0.92);
+      background: rgba(10, 13, 19, 0.94);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
-      padding: 0 40px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+      padding: 0 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 70px;
+      min-height: 68px;
+      gap: 12px;
     }
 
     .nav-brand {
@@ -53,12 +69,13 @@
       align-items: center;
       gap: 12px;
       text-decoration: none;
+      flex-shrink: 0;
     }
 
     .nav-logo {
       width: 42px; height: 42px;
       border-radius: 12px;
-      background: linear-gradient(145deg, #f7e7a1, #d4af37 50%, #8f6b0e);
+      background: linear-gradient(145deg, #fff8dc, #d4af37 52%, #8f6b0e);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -66,6 +83,7 @@
       font-weight: 800;
       color: var(--dark);
       font-family: 'Tiro Devanagari Hindi', serif;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.25);
     }
 
     .nav-brand-text {
@@ -76,7 +94,7 @@
       font-size: 15px;
       font-weight: 800;
       color: var(--text);
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
     .nav-brand-text .hi {
       font-family: 'Tiro Devanagari Hindi', serif;
@@ -87,14 +105,14 @@
     .nav-tabs {
       display: flex;
       gap: 4px;
-      background: rgba(255,255,255,0.03);
+      background: rgba(255, 255, 255, 0.03);
       border-radius: 12px;
       padding: 4px;
-      border: 1px solid rgba(212,175,55,0.15);
+      border: 1px solid rgba(212, 175, 55, 0.16);
     }
 
     .nav-tab {
-      padding: 9px 22px;
+      padding: 9px 20px;
       border-radius: 9px;
       border: none;
       background: transparent;
@@ -103,58 +121,65 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.3s;
-      letter-spacing: 0.3px;
+      transition: 0.25s ease;
+      letter-spacing: 0.2px;
       white-space: nowrap;
     }
     .nav-tab:hover { color: var(--text); }
     .nav-tab.active-blood {
       background: linear-gradient(135deg, var(--blood), var(--blood-light));
       color: #fff;
-      box-shadow: 0 4px 14px rgba(192,57,43,0.4);
+      box-shadow: 0 4px 14px rgba(192, 57, 43, 0.38);
     }
     .nav-tab.active-political {
-      background: linear-gradient(135deg, #d4af37, #b8860b);
-      color: var(--dark);
-      box-shadow: 0 4px 14px rgba(212,175,55,0.4);
+      background: linear-gradient(135deg, var(--saffron) 0%, #f59e0b 52%, var(--green-flag) 100%);
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 4px 16px rgba(255, 103, 31, 0.32);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
     .nav-phone {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
       font-size: 13px;
       font-weight: 700;
       color: var(--gold-light);
       text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      transition: 0.25s ease;
     }
-    .nav-phone .ico {
-      width: 30px; height: 30px;
-      border-radius: 50%;
-      background: rgba(212,175,55,0.12);
-      border: 1px solid rgba(212,175,55,0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
+    .nav-phone:hover {
+      background: rgba(212, 175, 55, 0.16);
+      border-color: var(--gold);
     }
 
     /* ================= PAGE SECTIONS ================= */
     .page {
       display: none;
-      padding-top: 70px;
-      animation: fadeIn 0.5s ease;
+      padding-top: 72px;
+      animation: fadeIn 0.4s ease;
     }
     .page.active { display: block; }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     /* ================= HERO ================= */
     .hero {
-      padding: 80px 40px 60px;
+      padding: 68px 32px 52px;
       text-align: center;
       position: relative;
       overflow: hidden;
@@ -162,66 +187,94 @@
 
     .hero-blood {
       background:
-        radial-gradient(circle at 80% 20%, rgba(192,57,43,0.15) 0%, transparent 50%),
-        radial-gradient(circle at 10% 80%, rgba(231,76,60,0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(192, 57, 43, 0.16) 0%, transparent 50%),
+        radial-gradient(circle at 12% 80%, rgba(231, 76, 60, 0.09) 0%, transparent 50%),
         linear-gradient(180deg, #121722 0%, #0a0d13 100%);
     }
 
     .hero-political {
       background:
-        radial-gradient(circle at 80% 20%, rgba(212,175,55,0.15) 0%, transparent 50%),
-        radial-gradient(circle at 10% 80%, rgba(41,128,185,0.10) 0%, transparent 50%),
-        linear-gradient(180deg, #121722 0%, #0a0d13 100%);
+        radial-gradient(circle at 15% 18%, rgba(255, 103, 31, 0.18) 0%, transparent 48%),
+        radial-gradient(circle at 50% 10%, rgba(212, 175, 55, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 22%, rgba(4, 106, 56, 0.20) 0%, transparent 50%),
+        linear-gradient(180deg, #121826 0%, #0a0d13 100%);
+    }
+
+    .hero-crested-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .emblem-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .emblem-pill span {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: var(--gold-light);
     }
 
     .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 20px;
+      padding: 8px 18px;
       border-radius: 30px;
       font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 2px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .hero-badge.blood {
-      background: rgba(192,57,43,0.12);
-      border: 1px solid rgba(192,57,43,0.4);
+      background: rgba(192, 57, 43, 0.14);
+      border: 1px solid rgba(192, 57, 43, 0.42);
       color: var(--blood-light);
     }
 
     .hero-badge.political {
-      background: rgba(212,175,55,0.12);
-      border: 1px solid rgba(212,175,55,0.4);
-      color: var(--gold-light);
+      background: linear-gradient(90deg, rgba(255, 103, 31, 0.16), rgba(0, 153, 204, 0.14), rgba(4, 106, 56, 0.18));
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
     }
 
     .hero h1 {
       font-family: 'Tiro Devanagari Hindi', serif;
-      font-size: 52px;
-      line-height: 1.15;
-      margin-bottom: 12px;
-      background: linear-gradient(180deg, #fff8dc 0%, #f3d27a 45%, #b8860b 100%);
+      font-size: 48px;
+      line-height: 1.18;
+      margin-bottom: 10px;
+      background: linear-gradient(180deg, #fff8dc 0%, #f3d27a 48%, #c49218 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.6));
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6));
     }
 
     .hero h2 {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 16px;
-      letter-spacing: 1px;
+      margin-bottom: 14px;
+      letter-spacing: 0.6px;
     }
 
     .hero p {
-      max-width: 680px;
-      margin: 0 auto 30px;
+      max-width: 720px;
+      margin: 0 auto 28px;
       font-size: 15px;
       line-height: 1.7;
       color: var(--text-muted);
@@ -229,75 +282,84 @@
 
     .hero-buttons {
       display: flex;
-      gap: 16px;
+      gap: 14px;
       justify-content: center;
       flex-wrap: wrap;
     }
 
     .btn {
-      padding: 14px 32px;
+      padding: 13px 28px;
       border-radius: 40px;
       border: none;
       font-family: 'Manrope', sans-serif;
       font-size: 14px;
       font-weight: 800;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.5px;
       cursor: pointer;
-      transition: 0.3s;
+      transition: 0.25s ease;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
     }
 
     .btn-blood {
       background: linear-gradient(135deg, var(--blood), var(--blood-light));
       color: #fff;
-      box-shadow: 0 8px 24px rgba(192,57,43,0.35);
+      box-shadow: 0 8px 24px rgba(192, 57, 43, 0.35);
     }
     .btn-blood:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 34px rgba(192,57,43,0.45);
+      box-shadow: 0 14px 30px rgba(192, 57, 43, 0.45);
     }
 
-    .btn-gold {
-      background: linear-gradient(135deg, #f7e7a1, #d4af37 50%, #a07d1c);
-      color: var(--dark);
-      box-shadow: 0 8px 24px rgba(212,175,55,0.35);
+    .btn-inc {
+      background: linear-gradient(135deg, var(--saffron) 0%, var(--inc-blue) 55%, var(--green-flag) 100%);
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 8px 24px rgba(0, 153, 204, 0.32);
     }
-    .btn-gold:hover {
+    .btn-inc:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 34px rgba(212,175,55,0.45);
+      box-shadow: 0 14px 30px rgba(0, 153, 204, 0.44);
     }
 
     .btn-outline {
-      background: transparent;
-      border: 1.5px solid rgba(212,175,55,0.5);
+      background: rgba(255, 255, 255, 0.02);
+      border: 1.5px solid rgba(212, 175, 55, 0.48);
       color: var(--gold-light);
     }
     .btn-outline:hover {
-      background: rgba(212,175,55,0.08);
+      background: rgba(212, 175, 55, 0.1);
       border-color: var(--gold);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 12px;
+      border-radius: 10px;
+      font-weight: 700;
     }
 
     /* ================= STATS ================= */
     .stats {
       display: flex;
       justify-content: center;
-      gap: 40px;
+      gap: 36px;
       flex-wrap: wrap;
-      padding: 40px;
-      max-width: 900px;
+      padding: 36px 32px;
+      max-width: 960px;
       margin: 0 auto;
     }
 
     .stat {
       text-align: center;
-      min-width: 120px;
+      min-width: 125px;
     }
 
     .stat .num {
-      font-size: 36px;
+      font-size: 34px;
       font-weight: 800;
       background: linear-gradient(180deg, #fff8dc, #d4af37);
       -webkit-background-clip: text;
@@ -309,84 +371,313 @@
     .stat .label {
       font-size: 12px;
       color: var(--text-muted);
-      font-weight: 600;
-      letter-spacing: 1px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
       margin-top: 4px;
     }
 
     /* ================= SECTION TITLES ================= */
     .section {
-      padding: 60px 40px;
-      max-width: 1100px;
+      padding: 52px 32px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
     .section-title {
       text-align: center;
-      margin-bottom: 40px;
+      margin-bottom: 34px;
     }
 
     .section-title .sub {
       font-size: 11px;
-      letter-spacing: 4px;
+      letter-spacing: 3.5px;
       text-transform: uppercase;
-      font-weight: 700;
+      font-weight: 800;
       margin-bottom: 8px;
     }
 
     .section-title.blood .sub { color: var(--blood-light); }
-    .section-title.political .sub { color: var(--gold-light); }
+    .section-title.political .sub { color: var(--inc-blue-light); }
 
     .section-title h3 {
       font-family: 'Tiro Devanagari Hindi', serif;
-      font-size: 32px;
+      font-size: 30px;
+      line-height: 1.25;
       background: linear-gradient(180deg, #fff8dc, #d4af37);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
+    /* ================= BLOOD DIRECTORY & FILTER BAR ================= */
+    .directory-panel {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .filter-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .filter-top-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      background: rgba(10, 13, 19, 0.72);
+      color: var(--text);
+      font-family: 'Manrope', sans-serif;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-box input:focus {
+      border-color: var(--blood-light);
+      box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.14);
+    }
+
+    .filter-count {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-light);
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.09);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+    }
+
+    .blood-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .blood-pill {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(231, 76, 60, 0.32);
+      background: rgba(192, 57, 43, 0.08);
+      color: var(--text);
+      font-family: 'Manrope', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .blood-pill:hover {
+      background: rgba(192, 57, 43, 0.22);
+      border-color: var(--blood-light);
+    }
+    .blood-pill.active {
+      background: linear-gradient(135deg, var(--blood), var(--blood-light));
+      border-color: var(--blood-light);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(192, 57, 43, 0.35);
+    }
+
+    .donor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
+    }
+
+    .donor-card {
+      background: rgba(10, 13, 19, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: 0.25s ease;
+    }
+    .donor-card:hover {
+      border-color: rgba(231, 76, 60, 0.45);
+      transform: translateY(-3px);
+    }
+
+    .donor-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .donor-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .donor-area {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .group-badge {
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blood), var(--blood-light));
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .donor-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .status-available {
+      color: #4ade80;
+      font-weight: 700;
+    }
+
+    .donor-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .action-call, .action-wa {
+      text-align: center;
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+    .action-call {
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--gold-light);
+    }
+    .action-call:hover {
+      background: rgba(212, 175, 55, 0.25);
+    }
+    .action-wa {
+      background: rgba(22, 163, 74, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      color: #86efac;
+    }
+    .action-wa:hover {
+      background: rgba(22, 163, 74, 0.28);
+    }
+
+    /* ================= LIVE EMERGENCY BOARD ================= */
+    .emergency-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 16px;
+    }
+
+    .emergency-card {
+      background: rgba(192, 57, 43, 0.07);
+      border: 1px solid rgba(231, 76, 60, 0.32);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .emergency-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .urgency-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .emergency-card h5 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .emergency-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
     /* ================= CARDS GRID ================= */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
       gap: 20px;
     }
 
     .card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(212,175,55,0.15);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 28px 24px;
-      transition: 0.3s;
+      padding: 24px;
+      transition: 0.28s ease;
       position: relative;
       overflow: hidden;
     }
     .card:hover {
       transform: translateY(-4px);
-      border-color: rgba(212,175,55,0.4);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      border-color: rgba(212, 175, 55, 0.42);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.38);
     }
 
     .card .icon {
-      width: 48px; height: 48px;
-      border-radius: 14px;
+      width: 46px; height: 46px;
+      border-radius: 13px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
-      margin-bottom: 16px;
+      font-size: 21px;
+      margin-bottom: 14px;
     }
 
     .card.blood .icon {
-      background: rgba(192,57,43,0.12);
-      border: 1px solid rgba(192,57,43,0.3);
+      background: rgba(192, 57, 43, 0.14);
+      border: 1px solid rgba(192, 57, 43, 0.32);
     }
 
     .card.political .icon {
-      background: rgba(212,175,55,0.12);
-      border: 1px solid rgba(212,175,55,0.3);
+      background: linear-gradient(135deg, rgba(255, 103, 31, 0.16), rgba(0, 153, 204, 0.16), rgba(4, 106, 56, 0.16));
+      border: 1px solid rgba(212, 175, 55, 0.35);
     }
 
     .card h4 {
@@ -398,7 +689,7 @@
 
     .card p {
       font-size: 13px;
-      line-height: 1.6;
+      line-height: 1.62;
       color: var(--text-muted);
     }
 
@@ -408,19 +699,80 @@
       gap: 6px;
       margin-top: 14px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--gold-light);
       text-decoration: none;
       cursor: pointer;
     }
 
+    /* ================= POLITICS SHOWCASE & LEADERS ================= */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .media-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: 0.28s ease;
+    }
+    .media-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+
+    .media-card img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      display: block;
+      background: var(--dark-3);
+    }
+
+    .media-card-body {
+      padding: 18px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .role-tag {
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 153, 204, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--inc-blue-light);
+    }
+
+    .media-card-body h4 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .media-card-body p {
+      font-size: 13px;
+      line-height: 1.58;
+      color: var(--text-muted);
+    }
+
     /* ================= FORM ================= */
     .form-container {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(212,175,55,0.15);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 40px;
-      max-width: 700px;
+      padding: 36px;
+      max-width: 720px;
       margin: 0 auto;
     }
 
@@ -442,56 +794,122 @@
       font-size: 12px;
       font-weight: 700;
       color: var(--text-muted);
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
 
     .form-group input,
     .form-group select,
     .form-group textarea {
-      padding: 12px 16px;
+      padding: 12px 15px;
       border-radius: 10px;
-      border: 1px solid rgba(212,175,55,0.2);
-      background: rgba(10,13,19,0.6);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      background: rgba(10, 13, 19, 0.68);
       color: var(--text);
       font-family: 'Manrope', sans-serif;
       font-size: 14px;
       outline: none;
-      transition: 0.3s;
+      transition: 0.25s ease;
     }
 
     .form-group input:focus,
     .form-group select:focus,
     .form-group textarea:focus {
       border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(212,175,55,0.1);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
     }
 
-    .form-group textarea { resize: vertical; min-height: 80px; }
-
+    .form-group textarea { resize: vertical; min-height: 78px; }
     .form-group select option { background: var(--dark-2); }
+
+    /* ================= ID CARD MODAL ================= */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(5, 7, 11, 0.82);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .id-modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(160deg, #161f30 0%, #0d121c 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .id-tiranga-strip {
+      height: 7px;
+      background: linear-gradient(90deg, var(--saffron) 0% 33.33%, #fff 33.33% 66.66%, var(--green-flag) 66.66% 100%);
+    }
+
+    .id-body {
+      padding: 22px;
+    }
+
+    .id-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .id-rows {
+      margin: 16px 0;
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .id-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .id-row span:first-child { color: var(--text-muted); }
+    .id-row span:last-child { font-weight: 800; color: var(--gold-light); text-align: right; }
+
+    .id-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
     /* ================= FOOTER ================= */
     footer {
-      margin-top: 60px;
-      padding: 50px 40px 30px;
-      border-top: 1px solid rgba(212,175,55,0.15);
-      background: rgba(0,0,0,0.3);
+      margin-top: 56px;
+      padding: 46px 32px 28px;
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+      background: rgba(0, 0, 0, 0.35);
     }
 
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 30px;
-      max-width: 1100px;
-      margin: 0 auto 30px;
+      gap: 28px;
+      max-width: 1120px;
+      margin: 0 auto 28px;
     }
 
     .footer-col h5 {
       font-size: 13px;
       font-weight: 800;
       color: var(--gold-light);
-      margin-bottom: 14px;
-      letter-spacing: 1px;
+      margin-bottom: 12px;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
     }
 
@@ -502,48 +920,87 @@
       line-height: 1.9;
       text-decoration: none;
       display: block;
+      cursor: pointer;
     }
 
     .footer-col a:hover { color: var(--gold-light); }
 
     .footer-bottom {
       text-align: center;
-      padding-top: 24px;
-      border-top: 1px solid rgba(212,175,55,0.1);
+      padding-top: 22px;
+      border-top: 1px solid rgba(212, 175, 55, 0.1);
       font-size: 12px;
       color: var(--text-muted);
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
-    /* ================= RESPONSIVE ================= */
+    /* ================= RESPONSIVE (MOBILE MIRRORS DESKTOP STRUCTURE) ================= */
     @media (max-width: 768px) {
       nav {
-        padding: 0 16px;
+        padding: 10px 16px;
         flex-wrap: wrap;
-        height: auto;
-        padding-top: 10px;
-        padding-bottom: 10px;
         gap: 8px;
       }
-      .nav-tabs { order: 3; width: 100%; justify-content: center; }
+      .nav-brand-text .en { font-size: 14px; }
       .nav-phone .num { display: none; }
-      .hero { padding: 50px 20px 40px; }
+      .nav-phone { padding: 6px 9px; }
+      .nav-tabs {
+        order: 3;
+        width: 100%;
+      }
+      .nav-tab {
+        flex: 1;
+        padding: 8px 12px;
+        font-size: 12.5px;
+      }
+      .page { padding-top: 108px; }
+      .hero { padding: 44px 18px 36px; }
       .hero h1 { font-size: 34px; }
-      .hero h2 { font-size: 18px; }
-      .section { padding: 40px 20px; }
-      .form-grid { grid-template-columns: 1fr; }
-      .form-container { padding: 24px; }
-      .stats { gap: 24px; padding: 30px 20px; }
+      .hero h2 { font-size: 17px; }
+      .hero p { font-size: 14px; }
+      .hero-buttons .btn {
+        flex: 1 1 140px;
+        padding: 12px 18px;
+        font-size: 13px;
+      }
+      .stats {
+        gap: 18px 24px;
+        padding: 28px 16px;
+      }
+      .stat { min-width: 115px; }
       .stat .num { font-size: 28px; }
+      .section { padding: 38px 18px; }
+      .section-title h3 { font-size: 26px; }
+      .directory-panel { padding: 18px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-container { padding: 22px 18px; }
+      footer { padding: 36px 18px 24px; }
+    }
+
+    @media print {
+      .tiranga-bar, nav, .page, footer, .id-actions { display: none !important; }
+      .modal-backdrop.open {
+        display: block !important;
+        position: static;
+        background: #fff;
+        padding: 0;
+      }
+      .id-modal-card {
+        box-shadow: none;
+        border: 2px solid #000;
+        color: #000;
+        background: #fff;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="tiranga-bar"></div>
 
   <!-- ================= NAVBAR ================= -->
   <nav>
-    <a href="#" class="nav-brand">
+    <a href="#" class="nav-brand" onclick="switchPage('blood'); return false;">
       <div class="nav-logo">जन</div>
       <div class="nav-brand-text">
         <span class="en">Jan Seva Sanstha</span>
@@ -553,13 +1010,15 @@
 
     <div class="nav-tabs">
       <button class="nav-tab active-blood" id="tab-blood" onclick="switchPage('blood')">🩸 Blood Donation</button>
-      <button class="nav-tab" id="tab-political" onclick="switchPage('political')">🏛️ Political Party</button>
+      <button class="nav-tab" id="tab-political" onclick="switchPage('political')">✋ Congress Wing</button>
     </div>
 
-    <a href="tel:9414576067" class="nav-phone">
-      <span class="ico">📞</span>
-      <span class="num">9414576067</span>
-    </a>
+    <div class="nav-actions">
+      <a href="tel:9414576067" class="nav-phone">
+        <span class="ico">📞</span>
+        <span class="num">9414576067</span>
+      </a>
+    </div>
   </nav>
 
   <!-- ================= BLOOD DONATION PAGE ================= -->
@@ -570,13 +1029,14 @@
       <h2>Blood Donation — Give Life, Be a Hero</h2>
       <p>Jan Seva Sanstha ka blood donation wing har saal hazaaron zindagiyan bachata hai. Aap bhi is noble cause ka hissa baniye — ek boond khoon, ek nayi zindagi.</p>
       <div class="hero-buttons">
-        <button class="btn btn-blood" onclick="scrollTo('donor-form')">🩸 Register as Donor</button>
-        <button class="btn btn-outline" onclick="scrollTo('need-blood')">🔍 Need Blood?</button>
+        <button class="btn btn-blood" onclick="scrollToSection('donor-form')">🩸 Register as Donor</button>
+        <button class="btn btn-outline" onclick="scrollToSection('blood-directory')">🔍 Search Donors</button>
+        <button class="btn btn-outline" onclick="scrollToSection('need-blood')">🚑 Need Blood?</button>
       </div>
     </div>
 
     <div class="stats">
-      <div class="stat"><div class="num">2,500+</div><div class="label">Blood Donors</div></div>
+      <div class="stat"><div class="num" id="stat-donors">2,500+</div><div class="label">Blood Donors</div></div>
       <div class="stat"><div class="num">450+</div><div class="label">Camps Organized</div></div>
       <div class="stat"><div class="num">12,000+</div><div class="label">Units Collected</div></div>
       <div class="stat"><div class="num">25+</div><div class="label">Partner Hospitals</div></div>
@@ -592,27 +1052,74 @@
           <div class="icon">🩸</div>
           <h4>Blood Donor Registration</h4>
           <p>Apna naam register karein aur emergency mein blood donate karein. Free health checkup included.</p>
-          <span class="link" onclick="scrollTo('donor-form')">Register Now →</span>
+          <span class="link" onclick="scrollToSection('donor-form')">Register Now →</span>
         </div>
         <div class="card blood">
           <div class="icon">🔍</div>
           <h4>Blood Search</h4>
           <p>Kisi bhi blood group ki zaroorat? Hamare database se nearest donor dhundhein.</p>
-          <span class="link" onclick="scrollTo('need-blood')">Search Blood →</span>
+          <span class="link" onclick="scrollToSection('blood-directory')">Search Blood →</span>
         </div>
         <div class="card blood">
           <div class="icon">🏥</div>
           <h4>Blood Camps</h4>
           <p>Regular blood donation camps organize karte hain schools, colleges aur societies mein.</p>
-          <span class="link" onclick="scrollTo('donor-form')">Request a Camp →</span>
+          <span class="link" onclick="scrollToSection('donor-form')">Request a Camp →</span>
         </div>
         <div class="card blood">
           <div class="icon">🚑</div>
           <h4>Emergency Blood</h4>
           <p>24/7 emergency blood support. Critical cases mein turant blood arrange karte hain.</p>
-          <span class="link" onclick="scrollTo('need-blood')">Emergency →</span>
+          <span class="link" onclick="scrollToSection('need-blood')">Emergency →</span>
         </div>
       </div>
+    </div>
+
+    <!-- Live Donor Directory & Filter -->
+    <div class="section" id="blood-directory">
+      <div class="section-title blood">
+        <div class="sub">Live Donor Database</div>
+        <h3>Find Blood Donors by Group & Area</h3>
+      </div>
+
+      <div class="directory-panel">
+        <div class="filter-controls">
+          <div class="filter-top-row">
+            <div class="search-box">
+              <input
+                type="text"
+                id="donor-search"
+                placeholder="Naam, gaon ya shehar (jaise Bijoliya, Bhilwara, Mandalgarh) search karein..."
+                oninput="renderDonors()"
+              />
+            </div>
+            <div class="filter-count" id="donor-count">Showing donors</div>
+          </div>
+
+          <div class="blood-pills" id="blood-group-pills">
+            <button type="button" class="blood-pill active" data-group="ALL" onclick="selectBloodGroup('ALL')">ALL</button>
+            <button type="button" class="blood-pill" data-group="A+" onclick="selectBloodGroup('A+')">A+</button>
+            <button type="button" class="blood-pill" data-group="A-" onclick="selectBloodGroup('A-')">A-</button>
+            <button type="button" class="blood-pill" data-group="B+" onclick="selectBloodGroup('B+')">B+</button>
+            <button type="button" class="blood-pill" data-group="B-" onclick="selectBloodGroup('B-')">B-</button>
+            <button type="button" class="blood-pill" data-group="O+" onclick="selectBloodGroup('O+')">O+</button>
+            <button type="button" class="blood-pill" data-group="O-" onclick="selectBloodGroup('O-')">O-</button>
+            <button type="button" class="blood-pill" data-group="AB+" onclick="selectBloodGroup('AB+')">AB+</button>
+            <button type="button" class="blood-pill" data-group="AB-" onclick="selectBloodGroup('AB-')">AB-</button>
+          </div>
+        </div>
+
+        <div class="donor-grid" id="donor-list"></div>
+      </div>
+    </div>
+
+    <!-- Live Emergency Blood Board -->
+    <div class="section" id="emergency-board-section">
+      <div class="section-title blood">
+        <div class="sub">Live SOS Board</div>
+        <h3>Active Emergency Blood Requests</h3>
+      </div>
+      <div class="emergency-grid" id="emergency-list"></div>
     </div>
 
     <!-- Donor Form -->
@@ -622,19 +1129,19 @@
         <h3>Become a Blood Donor</h3>
       </div>
       <div class="form-container">
-        <form onsubmit="return handleSubmit(event, 'Blood Donor Registration')">
+        <form onsubmit="return handleDonorSubmit(event)">
           <div class="form-grid">
             <div class="form-group">
               <label>Full Name *</label>
-              <input type="text" placeholder="Apna naam likhein" required />
+              <input type="text" id="donor-name" placeholder="Apna naam likhein" required />
             </div>
             <div class="form-group">
               <label>Phone Number *</label>
-              <input type="tel" placeholder="10 digit mobile number" required />
+              <input type="tel" id="donor-phone" placeholder="10 digit mobile number" pattern="[0-9]{10}" required />
             </div>
             <div class="form-group">
               <label>Blood Group *</label>
-              <select required>
+              <select id="donor-group" required>
                 <option value="">Select Blood Group</option>
                 <option>A+</option><option>A-</option>
                 <option>B+</option><option>B-</option>
@@ -644,15 +1151,15 @@
             </div>
             <div class="form-group">
               <label>Age</label>
-              <input type="number" placeholder="18–65" min="18" max="65" />
+              <input type="number" id="donor-age" placeholder="18–65" min="18" max="65" />
             </div>
             <div class="form-group full">
-              <label>Address</label>
-              <input type="text" placeholder="City / Area" />
+              <label>Address *</label>
+              <input type="text" id="donor-address" placeholder="City / Village / Area" required />
             </div>
             <div class="form-group full">
               <label>Any Medical Condition?</label>
-              <textarea placeholder="Agar koi health issue hai to likhein (optional)"></textarea>
+              <textarea id="donor-notes" placeholder="Agar koi health issue hai to likhein (optional)"></textarea>
             </div>
           </div>
           <div style="text-align:center; margin-top:24px;">
@@ -669,19 +1176,19 @@
         <h3>Need Blood?</h3>
       </div>
       <div class="form-container">
-        <form onsubmit="return handleSubmit(event, 'Blood Request')">
+        <form onsubmit="return handleBloodRequestSubmit(event)">
           <div class="form-grid">
             <div class="form-group">
               <label>Patient Name *</label>
-              <input type="text" placeholder="Patient ka naam" required />
+              <input type="text" id="req-patient" placeholder="Patient ka naam" required />
             </div>
             <div class="form-group">
               <label>Contact Number *</label>
-              <input type="tel" placeholder="10 digit mobile" required />
+              <input type="tel" id="req-phone" placeholder="10 digit mobile" pattern="[0-9]{10}" required />
             </div>
             <div class="form-group">
               <label>Blood Group Required *</label>
-              <select required>
+              <select id="req-group" required>
                 <option value="">Select Blood Group</option>
                 <option>A+</option><option>A-</option>
                 <option>B+</option><option>B-</option>
@@ -691,15 +1198,15 @@
             </div>
             <div class="form-group">
               <label>Units Required *</label>
-              <input type="number" min="1" max="10" placeholder="Kitne units?" required />
+              <input type="number" id="req-units" min="1" max="10" placeholder="Kitne units?" required />
             </div>
             <div class="form-group full">
-              <label>Hospital Name &amp; Location *</label>
-              <input type="text" placeholder="Hospital ka naam aur address" required />
+              <label>Hospital Name & Location *</label>
+              <input type="text" id="req-hospital" placeholder="Hospital ka naam aur address" required />
             </div>
             <div class="form-group full">
               <label>Urgency Level</label>
-              <select>
+              <select id="req-urgency">
                 <option>Normal (Within 24 hours)</option>
                 <option>Urgent (Within 6 hours)</option>
                 <option>Critical (Immediate)</option>
@@ -714,61 +1221,142 @@
     </div>
   </div>
 
-  <!-- ================= POLITICAL PARTY PAGE ================= -->
+  <!-- ================= INDIAN NATIONAL CONGRESS POLITICAL PAGE ================= -->
   <div class="page" id="page-political">
     <div class="hero hero-political">
-      <div class="hero-badge political">🏛️ Political Wing</div>
-      <h1>जनता की आवाज़</h1>
-      <h2>Jan Shakti Party — For the People, By the People</h2>
-      <p>Hum ek aise samaj ka nirmaan karna chahte hain jahan har nagrik ko samman, suraksha aur samriddhi mile. Jan Seva Sanstha ka political wing aapke haq ke liye ladta hai.</p>
+      <div class="hero-crested-row">
+        <!-- Golden Ashok Stambh SVG -->
+        <div class="emblem-pill" title="Ashok Stambh — Satyameva Jayate">
+          <svg width="26" height="32" viewBox="0 0 64 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ashok Stambh Emblem">
+            <path d="M22 14C22 9.5 26.5 7 32 7C37.5 7 42 9.5 42 14C42 18 39 20.5 36.5 21.5H27.5C25 20.5 22 18 22 14Z" fill="#F3D27A" stroke="#D4AF37" stroke-width="2"/>
+            <circle cx="24" cy="24" r="5.5" fill="#F3D27A" stroke="#D4AF37" stroke-width="1.8"/>
+            <circle cx="40" cy="24" r="5.5" fill="#F3D27A" stroke="#D4AF37" stroke-width="1.8"/>
+            <circle cx="32" cy="23" r="6" fill="#FFF8DC" stroke="#D4AF37" stroke-width="2"/>
+            <rect x="16" y="29" width="32" height="9" rx="3" fill="#D4AF37"/>
+            <circle cx="32" cy="33.5" r="3" fill="#0A0D13"/>
+            <circle cx="32" cy="33.5" r="1.4" fill="#F3D27A"/>
+            <path d="M12 42H52L48 49H16L12 42Z" fill="#F3D27A"/>
+            <rect x="20" y="51" width="24" height="6" rx="2" fill="#D4AF37"/>
+            <rect x="14" y="59" width="36" height="7" rx="2" fill="#F3D27A"/>
+          </svg>
+          <span>अशोक स्तम्भ • सत्यमेव जयते</span>
+        </div>
+
+        <!-- Congress Hand (Panja) SVG -->
+        <div class="emblem-pill" title="Indian National Congress Hand Symbol">
+          <svg width="26" height="32" viewBox="0 0 64 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Congress Hand Symbol">
+            <path d="M20 42V17C20 14.5 22 12.5 24.5 12.5C27 12.5 29 14.5 29 17V36" stroke="#38BDF8" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M29 36V12C29 9.5 31 7.5 33.5 7.5C36 7.5 38 9.5 38 12V36" stroke="#38BDF8" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M38 36V15C38 12.5 40 10.5 42.5 10.5C45 10.5 47 12.5 47 15V39" stroke="#38BDF8" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M47 39V22C47 19.5 49 17.5 51.5 17.5C54 17.5 56 19.5 56 22V45C56 57 47.5 66 35.5 66C24.5 66 15 58 12 47L10.5 41.5C9.8 39 11.3 36.5 13.8 35.8C16.2 35.2 18.6 36.5 19.4 38.8L20 42" stroke="#38BDF8" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="34" cy="48" r="5" fill="#FF671F"/>
+          </svg>
+          <span>भारतीय राष्ट्रीय कांग्रेस • हाथ का निशान</span>
+        </div>
+      </div>
+
+      <div class="hero-badge political">✋ Indian National Congress & RPCC Wing</div>
+      <h1>जनता की आवाज़, न्याय का हाथ</h1>
+      <h2>Jan Seva Sanstha — Congress & Loktantra Seva Wing</h2>
+      <p>Samvidhan, bhaichara, samajik nyay aur har nagrik ke samman ke liye samarpit. Ashok Stambh ki garima aur Congress ki jan-seva parampara ke saath zameeni sangathan ko mazboot karein.</p>
       <div class="hero-buttons">
-        <button class="btn btn-gold" onclick="scrollTo('member-form')">🏛️ Join Party</button>
-        <button class="btn btn-outline" onclick="scrollTo('volunteer-form')">🤝 Volunteer</button>
+        <button class="btn btn-inc" onclick="scrollToSection('member-form')">✋ Join Congress Wing & Get ID</button>
+        <button class="btn btn-outline" onclick="scrollToSection('volunteer-form')">🤝 Become a Volunteer</button>
       </div>
     </div>
 
     <div class="stats">
-      <div class="stat"><div class="num">15,000+</div><div class="label">Party Members</div></div>
+      <div class="stat"><div class="num">15,000+</div><div class="label">Active Members</div></div>
       <div class="stat"><div class="num">200+</div><div class="label">Villages Covered</div></div>
-      <div class="stat"><div class="num">50+</div><div class="label">Active Leaders</div></div>
-      <div class="stat"><div class="num">5</div><div class="label">Years of Service</div></div>
+      <div class="stat"><div class="num">320+</div><div class="label">Booth Committees</div></div>
+      <div class="stat"><div class="num">24/37</div><div class="label">Zila Pramukh Base</div></div>
     </div>
 
+    <!-- Parliament, Vidhan Sabha & Politicians Showcase -->
     <div class="section">
       <div class="section-title political">
-        <div class="sub">Our Ideology</div>
-        <h3>Party Ka Vision &amp; Mission</h3>
+        <div class="sub">Loktantra & Netritva</div>
+        <h3>Sansad, Vidhan Sabha & Jan Pratinidhi</h3>
+      </div>
+
+      <div class="showcase-grid">
+        <div class="media-card">
+          <img
+            src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80"
+            alt="Parliament and Legislative Assembly Debate Hall"
+            loading="lazy"
+          />
+          <div class="media-card-body">
+            <span class="role-tag">Sansad & Vidhan Sabha</span>
+            <h4>Loktantrik Manch & Vidhayi Awaz</h4>
+            <p>Aam janta ke muddon, kisan-mazdoor ke adhikaron aur samvidhanik sansthaon ki raksha ke liye Sansad se Vidhan Sabha tak prabhavi pratidhwani.</p>
+          </div>
+        </div>
+
+        <div class="media-card">
+          <img
+            src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=900&q=80"
+            alt="Political Leadership and Public Rally"
+            loading="lazy"
+          />
+          <div class="media-card-body">
+            <span class="role-tag">Rashtriya & Pradesh Netritva</span>
+            <h4>Shri Mallikarjun Kharge, Shri Rahul Gandhi & RPCC</h4>
+            <p>Nyay path, samajik bhagidari aur booth-level sangathan ke madhyam se har varg ko neeti-nirman aur seva se jodna.</p>
+          </div>
+        </div>
+
+        <div class="media-card">
+          <img
+            src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=900&q=80"
+            alt="Grassroots Leader and Community Outreach"
+            loading="lazy"
+          />
+          <div class="media-card-body">
+            <span class="role-tag">Jan Pratinidhi & Frontal Wings</span>
+            <h4>Mahila, Yuva, NSUI & Seva Dal Netritva</h4>
+            <p>Bijoliya, Bhilwara aur Rajasthan ke har kshetra mein mahila sashaktikaran, yuva rozgar aur samajik seva abhiyan ka zameeni netritva.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nyay Vision Cards -->
+    <div class="section">
+      <div class="section-title political">
+        <div class="sub">Hamara Sankalp</div>
+        <h3>Congress Nyay & Seva Vision</h3>
       </div>
       <div class="grid">
         <div class="card political">
           <div class="icon">🌾</div>
-          <h4>Kisan Samman</h4>
-          <p>Kisano ke liye fair price, debt relief, aur modern farming support. Kisan hi desh ki reet hain.</p>
+          <h4>Kisan Nyay</h4>
+          <p>Fasal ka uchit mulya (MSP), kisan suraksha aur krishi sanvad. Annadata hi desh ki asli shakti hai.</p>
         </div>
         <div class="card political">
           <div class="icon">🎓</div>
-          <h4>Education for All</h4>
-          <p>Har bache ko free, quality education. Government schools ka upgrade aur scholarship programs.</p>
+          <h4>Yuva Nyay & Shiksha</h4>
+          <p>Paper-leak par sakht rok, skill training, rozgar ke avsar aur sarkari vidyalayon ka sudhar.</p>
         </div>
         <div class="card political">
           <div class="icon">🏥</div>
-          <h4>Healthcare Access</h4>
-          <p>Har gaon mein health center, free medicines, aur affordable treatment for all.</p>
-        </div>
-        <div class="card political">
-          <div class="icon">💼</div>
-          <h4>Youth Employment</h4>
-          <p>Skill development, startup support, aur local job creation for the youth.</p>
+          <h4>Swasthya & Chiranjeevi Seva</h4>
+          <p>Har gaon aur ward tak muft ilaj, davaiyan aur emergency blood-health sahayata ka vistrit network.</p>
         </div>
         <div class="card political">
           <div class="icon">👩</div>
-          <h4>Women Empowerment</h4>
-          <p>Women safety, equal pay, aur self-help group support through government schemes.</p>
+          <h4>Nari Nyay & Mahalaxmi</h4>
+          <p>Mahilaon ki suraksha, aarthik sahayata, self-help groups aur panchayat-vidhayi bhagidari.</p>
         </div>
         <div class="card political">
-          <div class="icon">🏗️</div>
-          <h4>Infrastructure</h4>
-          <p>Better roads, clean water, electricity, aur internet connectivity in rural areas.</p>
+          <div class="icon">💼</div>
+          <h4>Shramik & Samajik Suraksha</h4>
+          <p>Mazdooron, samvida karmiyon aur chhote vyapariyon ke liye samajik suraksha aur samman.</p>
+        </div>
+        <div class="card political">
+          <div class="icon">🏛️</div>
+          <h4>Gramin Vikas & Samvidhan</h4>
+          <p>Pachayat star par sadak, peeyajal, bijli, digital seva aur samvidhanik moolyon ki raksha.</p>
         </div>
       </div>
     </div>
@@ -776,49 +1364,49 @@
     <!-- Member Form -->
     <div class="section" id="member-form">
       <div class="section-title political">
-        <div class="sub">Join Us</div>
-        <h3>Become a Party Member</h3>
+        <div class="sub">Sadasyata Abhiyan</div>
+        <h3>Become a Congress Wing Member (Instant ID Card)</h3>
       </div>
       <div class="form-container">
-        <form onsubmit="return handleSubmit(event, 'Party Membership')">
+        <form onsubmit="return handleMemberSubmit(event)">
           <div class="form-grid">
             <div class="form-group">
               <label>Full Name *</label>
-              <input type="text" placeholder="Apna naam likhein" required />
+              <input type="text" id="mem-name" placeholder="Apna naam likhein" required />
             </div>
             <div class="form-group">
               <label>Phone Number *</label>
-              <input type="tel" placeholder="10 digit mobile number" required />
+              <input type="tel" id="mem-phone" placeholder="10 digit mobile number" pattern="[0-9]{10}" required />
             </div>
             <div class="form-group">
               <label>Age *</label>
-              <input type="number" placeholder="18+" min="18" max="100" required />
+              <input type="number" id="mem-age" placeholder="18+" min="18" max="100" required />
             </div>
             <div class="form-group">
               <label>Village / City *</label>
-              <input type="text" placeholder="Apna area" required />
+              <input type="text" id="mem-village" placeholder="Apna area / gaon" required />
             </div>
             <div class="form-group">
               <label>Assembly Constituency</label>
-              <input type="text" placeholder="Aapki constituency" />
+              <input type="text" id="mem-constituency" placeholder="Jaise Mandalgarh / Bhilwara" />
             </div>
             <div class="form-group">
-              <label>Role You Want</label>
-              <select>
-                <option>Primary Member</option>
-                <option>Active Volunteer</option>
-                <option>Booth Level Worker</option>
-                <option>Youth Leader</option>
-                <option>Women Cell Member</option>
+              <label>Wing / Role You Want</label>
+              <select id="mem-role">
+                <option>Primary Congress Member</option>
+                <option>Youth Congress (IYC) Worker</option>
+                <option>NSUI Student Wing</option>
+                <option>Mahila Congress Member</option>
+                <option>Seva Dal & Booth Worker</option>
               </select>
             </div>
             <div class="form-group full">
               <label>Why do you want to join? (Optional)</label>
-              <textarea placeholder="Aap kyun party join karna chahte hain?"></textarea>
+              <textarea id="mem-reason" placeholder="Aap kyun sangathan se judna chahte hain?"></textarea>
             </div>
           </div>
           <div style="text-align:center; margin-top:24px;">
-            <button type="submit" class="btn btn-gold">🏛️ Join Party</button>
+            <button type="submit" class="btn btn-inc">✋ Generate Digital Membership ID</button>
           </div>
         </form>
       </div>
@@ -828,10 +1416,10 @@
     <div class="section" id="volunteer-form">
       <div class="section-title political">
         <div class="sub">Get Involved</div>
-        <h3>Become a Volunteer</h3>
+        <h3>Become a Campaign Volunteer</h3>
       </div>
       <div class="form-container">
-        <form onsubmit="return handleSubmit(event, 'Volunteer Registration')">
+        <form onsubmit="return handleVolunteerSubmit(event)">
           <div class="form-grid">
             <div class="form-group">
               <label>Full Name *</label>
@@ -839,16 +1427,16 @@
             </div>
             <div class="form-group">
               <label>Phone Number *</label>
-              <input type="tel" placeholder="10 digit mobile" required />
+              <input type="tel" placeholder="10 digit mobile" pattern="[0-9]{10}" required />
             </div>
             <div class="form-group">
               <label>Area of Interest *</label>
               <select required>
                 <option value="">Select Area</option>
-                <option>Social Media Campaigning</option>
-                <option>Door-to-Door Campaigning</option>
-                <option>Event Management</option>
-                <option>Fund Raising</option>
+                <option>Social Media & Digital Campaign</option>
+                <option>Door-to-Door Jan Sampark</option>
+                <option>Jan Manch & Event Management</option>
+                <option>Blood & Health Seva Camp</option>
                 <option>Booth Management</option>
                 <option>Voter Awareness</option>
               </select>
@@ -868,82 +1456,18 @@
             </div>
           </div>
           <div style="text-align:center; margin-top:24px;">
-            <button type="submit" class="btn btn-gold">🤝 Register as Volunteer</button>
+            <button type="submit" class="btn btn-inc">🤝 Register as Volunteer</button>
           </div>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- ================= FOOTER ================= -->
-  <footer>
-    <div class="footer-grid">
-      <div class="footer-col">
-        <h5>Jan Seva Sanstha</h5>
-        <p>Ek hi platform par blood donation aur political party — jan seva ke liye samarpit.</p>
-      </div>
-      <div class="footer-col">
-        <h5>Blood Wing</h5>
-        <a onclick="switchPage('blood'); scrollTo('donor-form')">Register as Donor</a>
-        <a onclick="switchPage('blood'); scrollTo('need-blood')">Need Blood</a>
-        <a onclick="switchPage('blood')">Blood Camps</a>
-        <a onclick="switchPage('blood')">Emergency Support</a>
-      </div>
-      <div class="footer-col">
-        <h5>Political Wing</h5>
-        <a onclick="switchPage('political'); scrollTo('member-form')">Join Party</a>
-        <a onclick="switchPage('political'); scrollTo('volunteer-form')">Volunteer</a>
-        <a onclick="switchPage('political')">Our Vision</a>
-        <a onclick="switchPage('political')">Leadership</a>
-      </div>
-      <div class="footer-col">
-        <h5>Contact</h5>
-        <a href="tel:9414576067">📞 9414576067</a>
-        <a href="tel:9001720020">📞 9001720020</a>
-        <a href="mailto:info@janseva.org">✉️ info@janseva.org</a>
-        <p>📍 Bijoliya, Bhilwara, Rajasthan – 311602</p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      © 2025 Jan Seva Sanstha. All Rights Reserved. | Made with ❤️ for the People
-    </div>
-  </footer>
-
-  <script>
-    // ================= PAGE SWITCHING =================
-    function switchPage(page) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.getElementById('page-' + page).classList.add('active');
-
-      document.querySelectorAll('.nav-tab').forEach(t => {
-        t.classList.remove('active-blood', 'active-political');
-      });
-
-      if (page === 'blood') {
-        document.getElementById('tab-blood').classList.add('active-blood');
-      } else {
-        document.getElementById('tab-political').classList.add('active-political');
-      }
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // ================= SMOOTH SCROLL =================
-    function scrollTo(id) {
-      const el = document.getElementById(id);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
-
-    // ================= FORM SUBMIT =================
-    function handleSubmit(event, formName) {
-      event.preventDefault();
-      alert('✅ ' + formName + ' submitted successfully!\n\nHum aapse jald hi contact karenge.\n\nDhanyavaad! 🙏');
-      event.target.reset();
-      return false;
-    }
-  </script>
-
-</body>
-</html>
+  <!-- ================= DIGITAL MEMBERSHIP ID MODAL ================= -->
+  <div class="modal-backdrop" id="id-modal" onclick="closeIdModalOnBackdrop(event)">
+    <div class="id-modal-card">
+      <div class="id-tiranga-strip"></div>
+      <div class="id-body">
+        <div class="id-header">
+          <div>
+            <div style="font-size:11px;font-weight:800;letter-spacing:1
